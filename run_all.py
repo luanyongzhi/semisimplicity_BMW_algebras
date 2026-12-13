@@ -6,13 +6,14 @@ from sage.version import version
 
 ROOT = Path(__file__).resolve().parent
 CHECKS = (
+    ("3", "verify_E_columns.py"),
     ("7.1", "verify_F4_mixed.py"),
     ("7.1", "verify_F4_column.py"),
     ("8.1", "h3_diamond.py"),
     ("8.1", "h3_gram.py"),
     ("9.6", "verify_H4_singletons.py"),
     ("9.6, 9.7", "verify_H4_frames.py"),
-    ("9.8", "verify_odd_edges.py"),
+    ("3, 9.8", "verify_odd_edges.py"),
     ("9.2, 9.3", "verify_H4_frame_det.py"),
     ("9.4", "verify_H4_column.py"),
 )
@@ -31,4 +32,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

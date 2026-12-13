@@ -94,7 +94,14 @@ def main():
     words = reduced_words()
     length = {w: len(word) for w, word in words.items()}
     print("Coxeter order:", len(words), "maximum length:", max(length.values()))
-    print("Length-zero endpoint pairs excluded by propagation:", len(LEFT)*len(RIGHT))
+    # Start with mixed annihilation on the four-edge. At a distant
+    # pair (s,t), insert the odd triple-cup identity at s or at t.
+    zero = {(1,2)}
+    for _ in range(2):
+        zero |= {(s,t) for s in LEFT for t in RIGHT
+                 if abs(s-t)>1 and ((1-s,t) in zero or (s,5-t) in zero)}
+    assert zero == {(s,t) for s in LEFT for t in RIGHT}
+    print("Length-zero endpoint pairs excluded by propagation:", len(zero))
     survivors = set()
     for s in LEFT:
         for t in RIGHT:
@@ -121,3 +128,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

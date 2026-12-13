@@ -61,12 +61,16 @@ def verify(c,d):
         assert X*F == F*X == L*F
         assert F*F == tau*F
     for X in (C,D):assert X*X == I-nu*X
+    for X,H,t in ((A,P,mu),(B,E,mu),(C,0*I,nu),(D,0*I,nu)):
+        inv=X+t*(I-H)
+        assert inv*X == I == X*inv
     assert A*B*A == B*A*B
     assert C*D*C == D*C*D
     assert B*C*B*C == C*B*C*B
     assert A*C == C*A and A*D == D*A and B*D == D*B
     for X,Y,F,G in ((A,B,P,E),(B,A,E,P)):
         assert F*Y*F == F/L
+        assert F*(Y+mu*(I-G))*F == L*F
         assert F*G*F == F
         assert F*Y*X == F*G == Y*X*G
         assert Y*F*G == X*G + mu*(G-F*G)
@@ -75,7 +79,7 @@ def verify(c,d):
     assert P*C == C*P and P*D == D*P and E*D == D*E
     assert E*C*E == kappa*E
     assert C*B*C*E == E*C*B*C == q*E
-    assert B*C*B*C*E == L*q*E
+    assert E*B*C*B*C == B*C*B*C*E == L*q*E
     gens = [A,B,C,D]
     words = ['','1','01','21','201','121','321','3201','3121','23121','123121','0123121']
     rows = []
@@ -86,6 +90,10 @@ def verify(c,d):
         row = P[:c.nrows(),:]
         for letter in reversed(word):row = row*gens[int(letter)]
         rows.append(row)
+    # Verify the right tail acts on the first block with the indicated
+    # coefficient matrices. The opposite cups are zero throughout.
+    assert C*V[0]==V[0]*c and D*V[0]==V[0]*d
+    assert P[c.nrows():,:].is_zero()
     return block_matrix(K,[[row] for row in rows],subdivide=False)
 
 def models():
@@ -134,3 +142,4 @@ if __name__ == '__main__':
             print('  L =',val,'  nullity =',Z.nrows()-rank,flush=True)
             assert Z.nrows()-rank==multiplicity
         print(name,'determinant certified')
+

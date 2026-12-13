@@ -130,6 +130,19 @@ def main():
     for key, spec in spectra.items():
         assert sum(spec.values()) == 60*key[1]
         print(key,dict(sorted(spec.items())))
+    # The regular multiplicities alone do not fix the individual table rows.
+    expected = {
+        (1,1): {-44:1,-4:18,1:16,4:25},
+        (1,3): {-4:130,8:25,11:16,16:9},
+        (1,4): {-14:16,-11:25,1:174,13:25},
+        (1,5): {-16:18,-11:16,-8:50,4:216},
+        (-1,1): {-4:36,1:16,16:8},
+        (-1,3): {-24:4,-9:16,-4:72,6:88},
+        (-1,4): {-14:16,-9:36,1:152,11:36},
+        (-1,5): {-12:36,-2:176,8:72,13:16},
+    }
+    assert {k:dict(m) for k,m in spectra.items()} == expected
+    print("All eight displayed spectra, including the two conjugate pairs, verified.")
     extra = set().union(*(spec for (eps,_),spec in spectra.items() if eps==-1))
     folded = set().union(*(spec for (eps,_),spec in spectra.items() if eps==1))
     assert folded == {-44,-16,-14,-11,-8,-4,1,4,8,11,13,16}
@@ -148,3 +161,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
